@@ -2,17 +2,17 @@
 <html lang="en" dir="rtl">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta http-equiv="X-UA-Compatible" content="ie=edge">
     <title>Order Taker {{$company->name}}</title>
     <link rel="stylesheet" href="{{asset('assets/css/style.css')}}">
-    <link rel="stylesheet" href="{{asset('assets/css/OTdashboard.css')}}">
+    <link rel="stylesheet" href="{{asset('assets/css/OTdashboard.css')}}?v=2">
     <meta name="X-CSRF-TOKEN" content="{{csrf_token()}}">
 
 </head>
-<body>
+<body class="ot-panel">
 
-<div id="loader" style="z-index: 10; width: 100%;height: 100vh; background-color: #2b3035;opacity: 0.6;display:none;justify-content:center;align-items:center;position: fixed">
+<div id="loader" class="ot-loader" style="display:none;">
     <div class="spinner-border" role="status" >
         <span class="visually-hidden">بارگذاری...</span>
     </div>
@@ -23,18 +23,28 @@
 </form>
 <input type="hidden" id="X-CSRF-TOKEN" value="">
 
-    <div class="container-fluid bg-dark" style="height: 100vh">
-        <div class="row text-center pt-2">
-            <h3 class="col-md-4 text-secondary" >
-                <button onclick="document.getElementById('lgform').submit()" class="btn">خروج
-                </button>
-            </h3>
-            <h3 class="col-md-4 text-secondary">{{$company->name}}</h3>
-            <h3 class="col-md-4 text-secondary">{{$user->name}}</h3>
+    <div class="container-fluid ot-page">
+        <header class="ot-header">
+            <div class="ot-header__user">
+                <span class="ot-avatar">{{ mb_substr($user->name, 0, 1) }}</span>
+                <span>
+                    <small>سفارشگیر</small>
+                    <strong>{{$user->name}}</strong>
+                </span>
+            </div>
+            <h1 class="ot-header__title">{{$company->name}}</h1>
+            <button onclick="document.getElementById('lgform').submit()" class="ot-logout">خروج</button>
+        </header>
+
+        <div class="ot-legend">
+            <span><i class="ot-dot ot-dot--free"></i>آزاد</span>
+            <span><i class="ot-dot ot-dot--busy"></i>سفارش ثبت‌شده</span>
+            <span><i class="ot-dot ot-dot--edited"></i>ویرایش‌شده</span>
         </div>
-        <div class="row  fw-semibold " id="tables">
+
+        <div class="row fw-semibold g-3" id="tables">
             <div class="col-md-12 py-3 ">
-                <button class="btn btn-warning w-100" >بدون میز</button>
+                <button class="ot-no-table w-100" >بدون میز</button>
             </div>
 
 
@@ -45,7 +55,7 @@
 
 <!-- Modal -->
 <!-- Modal -->
-<div class="modal fade" id="order_register" tabindex="2" aria-labelledby="order_register_label" aria-hidden="true">
+<div class="modal fade ot-modal" id="order_register" tabindex="2" aria-labelledby="order_register_label" aria-hidden="true">
     <div class="modal-dialog modal-xl">
         <div class="modal-content">
             <div class="modal-header">
@@ -86,21 +96,21 @@
 
                 <hr>
 
-                <div class="row bg-light">
-                    <div  class="col-md-12 " style="overflow-x: auto;border-bottom: 1px solid #000;">
-                        <div id="menus" class="row flex-row flex-nowrap">
+                <div class="row ot-order-area">
+                    <div class="col-md-12 ot-tabs-wrap">
+                        <div id="menus" class="ot-tabs">
 
                         </div>
                     </div>
 
-                    <div id="menu_items" style="border-left: 1px solid #000000e4;" class=" col-md-4 p-0 mw-100">
+                    <div id="menu_items" class="col-md-4 ot-items">
                     </div>
-                    <div id="order_items" class="col-md-8" style="height: 450px;"></div>
+                    <div id="order_items" class="col-md-8 ot-cart"></div>
                 </div>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-danger text-white" data-bs-dismiss="modal">بستن</button>
-                <button type="button" class="btn btn-primary text-white" id="send_btn" >ثبت</button>
+                <button type="button" class="btn ot-btn-ghost" data-bs-dismiss="modal">بستن</button>
+                <button type="button" class="btn ot-btn-primary" id="send_btn" >ثبت</button>
             </div>
         </div>
     </div>
@@ -109,7 +119,7 @@
 <script src="{{asset('/assets/js/jquery.min.js')}}"></script>
 <script src="{{asset('/assets/js/bootstrap.bundle.min.js')}}"></script>
 <script src="{{asset('/assets/js/sweetalert.js')}}"></script>
-<script src="{{asset('assets/js/OTdashboard.js')}}"></script>
+<script src="{{asset('assets/js/OTdashboard.js')}}?v=2"></script>
 
 </body>
 </html>

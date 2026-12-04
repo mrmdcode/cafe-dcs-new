@@ -34,15 +34,16 @@ const handler_subscription_code = (subscription_code_value) => {
 const tableSelect = (data) => {
     console.log(data.getAttribute('table-id'))
 
-    $('#order_register_label ').text('سفارشات '+data.innerText);
+    $('#order_register_label ').text('سفارشات '+(data.getAttribute('data-title') || data.innerText));
     $('#send_btn ').attr('onclick',"send("+data.getAttribute('table-id')+")");
+    ordersref();
     $('#order_register').modal('show');
 }
 const initTableSelector = (tables) => {
     $('#customer_name').val('')
     $('#customer_phone').val('')
     $('#tables').html(`<div class="col-md-12 py-3 ">
-                <button class="btn btn-warning w-100" >بدون میز</button>
+                <button class="ot-no-table w-100" >بدون میز</button>
             </div>`);
     tables.map((item)=>{
         console.log(item)
@@ -50,18 +51,20 @@ const initTableSelector = (tables) => {
             // اگر سفارش وجود دارد و وضعیت سفارش "registration" است
             if (item.orders[0].status === "registration") {
                 $('#tables').append(`
-                        <div class="col-md-3 py-3">
-                            <button class="btn btn-warning w-100" table-id='${item.id}' onclick="edit(this.getAttribute('table-id'))">
-                                میز ${item.name}
+                        <div class="col-6 col-md-4 col-xl-3">
+                            <button class="ot-table ot-table--busy w-100" table-id='${item.id}' onclick="edit(this.getAttribute('table-id'))">
+                                <span class="ot-table__name">میز ${item.name}</span>
+                                <span class="ot-table__status">سفارش ثبت‌شده</span>
                             </button>
                         </div>
                     `);
             }
             else if (item.orders[0].status === "edit") {
                 $('#tables').append(`
-                        <div class="col-md-3 py-3">
-                            <button class="btn btn-warning w-100" table-id='${item.id}' onclick="edit(this.getAttribute('table-id'))">
-                                میز ${item.name} (ویرایش شده)
+                        <div class="col-6 col-md-4 col-xl-3">
+                            <button class="ot-table ot-table--edited w-100" table-id='${item.id}' onclick="edit(this.getAttribute('table-id'))">
+                                <span class="ot-table__name">میز ${item.name}</span>
+                                <span class="ot-table__status">ویرایش‌شده</span>
                             </button>
                         </div>
                     `);
@@ -69,9 +72,10 @@ const initTableSelector = (tables) => {
         } else {
             // اگر سفارش وجود ندارد
             $('#tables').append(`
-        <div class="col-md-3 py-3">
-            <button class="btn btn-outline-warning w-100" table-id='${item.id}' onclick="tableSelect(this)">
-                میز ${item.name}
+        <div class="col-6 col-md-4 col-xl-3">
+            <button class="ot-table ot-table--free w-100" table-id='${item.id}' data-title="میز ${item.name}" onclick="tableSelect(this)">
+                <span class="ot-table__name">میز ${item.name}</span>
+                <span class="ot-table__status">آزاد</span>
             </button>
         </div>
     `);
@@ -82,15 +86,20 @@ const initTableSelector = (tables) => {
 const initMenus = (menus) => {
     $('#menus').html('');
     menus.map((item,i)=>{
-        $('#menus').append(`<button class="btn text-secondary col-lg-2 col-md-3 col-sm-5 " style="border-left: 1px solid #000;" onclick="initMenusItem(${i})">${item.name}</button>`);
+        $('#menus').append(`<button type="button" class="ot-tab" onclick="initMenusItem(${i})">${item.name}</button>`);
     });
     initMenusItem(0);
 }
 const initMenusItem = (index) => {
     console.log(index)
     $('#menu_items').html('');
+    $('#menus .ot-tab').removeClass('active').eq(index).addClass('active');
     menus[index].menu_item.map((item)=>{
-        $('#menu_items').append(`<button class="btn btn-secondary m-0 my-1  w-100 " style="white-space: normal;word-wrap: break-word;" onclick="addItemToOrder(${item.id},'${item.name}')">${item.name}(${item.description? item.description.slice(0,25):''})</button>`);
+        $('#menu_items').append(`<button type="button" class="ot-item w-100" onclick="addItemToOrder(${item.id},'${item.name}')">
+            <span class="ot-item__name">${item.name}</span>
+            ${item.description ? `<span class="ot-item__desc">${item.description.slice(0,25)}</span>` : ''}
+            ${item.price ? `<span class="ot-item__price">${Number(item.price).toLocaleString('fa-IR')} تومان</span>` : ''}
+        </button>`);
     });
 }
 const addItemToOrder = (id,name) => {
@@ -111,14 +120,17 @@ const addItemToOrder = (id,name) => {
 }
 const ordersref = () => {
     $('#order_items').html('');
+    if (ordersItem.length === 0) {
+        $('#order_items').html(`<div class="ot-cart__empty">هنوز آیتمی انتخاب نشده.<br><small>از لیست کنار، آیتم‌ها را اضافه کنید.</small></div>`);
+    }
     ordersItem.map((item)=>{
-        $('#order_items').append(  `<div class="row d-flex justify-content-between border-bottom border-secondary">
+        $('#order_items').append(  `<div class="row ot-cart-row align-items-center">
                     <span class="name col-4">${item.name}</span>
-                    <span class="col-4 p-2"><input type="text" placeholder="توضیحات" onkeyup="addDescription(this.value,${item.id})" class="bg-transparent w-75 border-0 border-bottom border-black" value="${item.description}" ></span>
-                    <span class="qty col-4 d-flex">
-                        <button class="btn" onclick="qtyMinus(${item.id})">-</button>
-                        <input class=" w-50" type="number" id="qty_${item.id}" style="background-color: transparent; appearance: none; border: none;" value="${item.qty}">
-                        <button class="btn" onclick="qtyPlus(${item.id})">+</button>
+                    <span class="col-4 p-2"><input type="text" placeholder="توضیحات" onkeyup="addDescription(this.value,${item.id})" class="ot-cart-note w-100" value="${item.description}" ></span>
+                    <span class="qty col-4 d-flex ot-qty">
+                        <button type="button" class="ot-qty__btn" onclick="qtyMinus(${item.id})">-</button>
+                        <input class="ot-qty__input" type="number" id="qty_${item.id}" value="${item.qty}">
+                        <button type="button" class="ot-qty__btn" onclick="qtyPlus(${item.id})">+</button>
                     </span>
                 </div>`);
     })
