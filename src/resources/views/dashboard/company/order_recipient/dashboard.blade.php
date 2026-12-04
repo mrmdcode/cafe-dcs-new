@@ -6,7 +6,7 @@
     <meta http-equiv="X-UA-Compatible" content="ie=edge">
     <title>Order Taker {{$company->name}}</title>
     <link rel="stylesheet" href="{{asset('assets/css/style.css')}}">
-    <link rel="stylesheet" href="{{asset('assets/css/OTdashboard.css')}}?v=2">
+    <link rel="stylesheet" href="{{asset('assets/css/OTdashboard.css')}}?v=3">
     <meta name="X-CSRF-TOKEN" content="{{csrf_token()}}">
 
 </head>
@@ -44,7 +44,7 @@
 
         <div class="row fw-semibold g-3" id="tables">
             <div class="col-md-12 py-3 ">
-                <button class="ot-no-table w-100" >بدون میز</button>
+                <button class="ot-no-table w-100" data-title="بدون میز" onclick="tableSelect(this)">بدون میز</button>
             </div>
 
 
@@ -119,7 +119,7 @@
 <script src="{{asset('/assets/js/jquery.min.js')}}"></script>
 <script src="{{asset('/assets/js/bootstrap.bundle.min.js')}}"></script>
 <script src="{{asset('/assets/js/sweetalert.js')}}"></script>
-<script src="{{asset('assets/js/OTdashboard.js')}}?v=2"></script>
+<script src="{{asset('assets/js/OTdashboard.js')}}?v=3"></script>
 
 </body>
 </html>

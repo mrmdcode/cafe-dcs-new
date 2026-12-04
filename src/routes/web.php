@@ -94,8 +94,8 @@ Route::prefix('order_recipient')->middleware(['auth', 'OrderRecipient'])->group(
     Route::post('/', [\App\Http\Controllers\Company\OrderRecipientActionController::class, 'store'])->name('company.order_recipient.store');
     Route::get('/indexData', [\App\Http\Controllers\Company\OrderRecipientActionController::class, 'indexData'])->name('company.order_recipient.data');
     Route::get('/{id}', [\App\Http\Controllers\Company\OrderRecipientActionController::class, 'edit'])->name('company.order_recipient.edit');
-    Route::post('/update/{id}-{unique_key}', [\App\Http\Controllers\Company\OrderRecipientActionController::class, 'update'])->name('company.order_recipient.edit');
-    Route::post('/subscription_code', [\App\Http\Controllers\Company\OrderRecipientActionController::class, 'subscription_code'])->name('company.order_recipient.edit');
+    Route::post('/update/{id}-{unique_key}', [\App\Http\Controllers\Company\OrderRecipientActionController::class, 'update'])->name('company.order_recipient.update');
+    Route::post('/subscription_code', [\App\Http\Controllers\Company\OrderRecipientActionController::class, 'subscription_code'])->name('company.order_recipient.subscription_code');
 });
 
 Route::middleware(['auth'])->group(function () {

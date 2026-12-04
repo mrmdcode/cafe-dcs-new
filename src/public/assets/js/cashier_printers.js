@@ -54,7 +54,7 @@ echo.channel('order').listen('.don_club',(data) => {
             type : 'pixel',
             format : 'html',
             flavor : 'plain',
-            data : create_invoice(datas.id,datas.customer.name,datas.menu_item,datas.table.name,'15:00:00','15:05:00','1403/07/22','دن کلاب','*'),
+            data : create_invoice(datas.id,(datas.customer ? datas.customer.name : ''),datas.menu_item,(datas.table ? datas.table.name : 'بدون میز'),'15:00:00','15:05:00','1403/07/22','دن کلاب','*'),
         }]
         return qz.print(config,data)
     }).catch((e)=>{
