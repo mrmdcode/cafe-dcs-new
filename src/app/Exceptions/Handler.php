@@ -2,11 +2,11 @@
 namespace App\Exceptions;
 
 use Illuminate\Auth\AuthenticationException;
+use Illuminate\Contracts\Support\Responsable;
 use Illuminate\Foundation\Exceptions\Handler as ExceptionHandler;
+use Illuminate\Http\Exceptions\HttpResponseException;
 use Illuminate\Validation\ValidationException;
-use Symfony\Component\HttpKernel\Exception\AccessDeniedHttpException;
 use Symfony\Component\HttpKernel\Exception\HttpExceptionInterface;
-use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 use Throwable;
 
 class Handler extends ExceptionHandler
@@ -50,44 +50,38 @@ class Handler extends ExceptionHandler
 
     public function render($request, Throwable $e)
     {
-        // Validation failures (e.g. wrong login credentials) and auth redirects
-        // must keep Laravel's default handling (redirect back with errors),
-        // not be swallowed into a generic 500 page.
-        if ($e instanceof ValidationException || $e instanceof AuthenticationException) {
+        // Let Laravel convert framework exceptions to their HTTP equivalents first:
+        // ModelNotFoundException -> 404, AuthorizationException -> 403,
+        // TokenMismatchException -> 419, etc. Without this they all became 500s.
+        $e = $this->prepareException($this->mapException($e));
+
+        // API / AJAX clients expect JSON, not HTML error pages. Local keeps the
+        // debug page. Validation, auth redirects and exceptions that carry their
+        // own response keep Laravel's default handling.
+        if ($request->expectsJson()
+            || app()->environment('local')
+            || $e instanceof ValidationException
+            || $e instanceof AuthenticationException
+            || $e instanceof HttpResponseException
+            || $e instanceof Responsable) {
             return parent::render($request, $e);
         }
 
-        // 404 Page not found
-        if ($e instanceof NotFoundHttpException) {
-            return response()->view('errors.404', [], 404);
-        }
-
-        // 403 Forbidden
-        if ($e instanceof AccessDeniedHttpException) {
-            return response()->view('errors.403', [], 403);
-        }
-
-        // HTTP exceptions (403, 404, 500, etc.)
         if ($e instanceof HttpExceptionInterface) {
             $statusCode = $e->getStatusCode();
 
             if (view()->exists("errors.$statusCode")) {
                 return response()->view("errors.$statusCode", [
                     'exception' => $e,
-                ], $statusCode);
+                ], $statusCode, $e->getHeaders());
             }
 
-            return response()->view('errors.500', [], 500);
+            // No custom view (e.g. 405, 419, 429): keep the real status code
+            // instead of turning it into a 500.
+            return parent::render($request, $e);
         }
 
-        // Handle non-HTTP exceptions (real 500 errors)
-        if (! app()->environment('local')) {
-            return response()->view('errors.500', [
-                'exception' => $e,
-            ], 500);
-        }
-
-        // Default Laravel behavior (shows debug in local)
-        return parent::render($request, $e);
+        // Real server errors.
+        return response()->view('errors.500', [], 500);
     }
 }
