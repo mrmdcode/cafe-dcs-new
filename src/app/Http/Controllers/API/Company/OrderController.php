@@ -13,7 +13,7 @@ class OrderController extends Controller
     {
         $this->authorizeCompany($order);
 
-        $order->load(['table', 'customer', 'order_recipient', 'menu_item' => fn($q) => $q->withTrashed()]);
+        $order->load(['company:id,name', 'table', 'customer', 'order_recipient', 'menu_item' => fn($q) => $q->withTrashed()]);
 
         return response()->json($order);
     }

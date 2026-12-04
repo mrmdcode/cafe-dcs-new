@@ -54,7 +54,25 @@ echo.channel('order').listen('.don_club',(data) => {
             type : 'pixel',
             format : 'html',
             flavor : 'plain',
-            data : create_invoice(datas.id,(datas.customer ? datas.customer.name : ''),datas.menu_item,(datas.table ? datas.table.name : 'بدون میز'),'15:00:00','15:05:00','1403/07/22','دن کلاب','*'),
+            data : (() => {
+                // Real values instead of hard-coded ones: order time, print time,
+                // Jalali date (Iran time) and the cafe's own name.
+                const now = new Date();
+                const created = datas.created_at ? new Date(datas.created_at) : now;
+                const tz = { timeZone: 'Asia/Tehran' };
+                const time = (d) => d.toLocaleTimeString('fa-IR', { ...tz, hour: '2-digit', minute: '2-digit' });
+                return create_invoice(
+                    datas.id,
+                    (datas.customer ? datas.customer.name : ''),
+                    datas.menu_item,
+                    (datas.table ? datas.table.name : 'بدون میز'),
+                    time(created),
+                    time(now),
+                    created.toLocaleDateString('fa-IR', tz),
+                    (datas.company ? datas.company.name : ''),
+                    '*'
+                );
+            })(),
         }]
         return qz.print(config,data)
     }).catch((e)=>{

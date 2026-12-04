@@ -94,7 +94,7 @@ class OrderRecipientActionController extends Controller
             DB::commit();
 
             if ($company->plan_order_taker){
-                event(new order_registration($company->username,Order::where('id',$order->id)->with(['menu_item','customer','Table'])->first(),$company->plan_printer_control));
+                event(new order_registration($company->username,Order::where('id',$order->id)->with(['menu_item','customer','Table','company:id,name'])->first(),$company->plan_printer_control));
             }
             if ($customer->phone && $company->plan_preparation_notification){
                dispatch(new SendMessageOrderRegistarad($company->name,$customer->phone,$company->username,$order->id.'-'.$order->unique_key));

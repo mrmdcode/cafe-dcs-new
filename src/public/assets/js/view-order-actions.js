@@ -11,6 +11,20 @@
         return Number(n || 0).toLocaleString('fa-IR');
     }
 
+    function esc(value) {
+        return String(value == null ? '' : value).replace(/[&<>"']/g, function (c) {
+            return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+        });
+    }
+
+    // Jalali date / time in Iran time, e.g. "۱۴۰۵/۹/۱۳" and "۱۴:۰۵"
+    function faDate(d) {
+        return d.toLocaleDateString('fa-IR', { timeZone: 'Asia/Tehran' });
+    }
+    function faTime(d) {
+        return d.toLocaleTimeString('fa-IR', { timeZone: 'Asia/Tehran', hour: '2-digit', minute: '2-digit' });
+    }
+
     function getCsrfToken() {
         var meta = document.querySelector('meta[name="x-csrf-token"]') ||
             document.querySelector('meta[name="X-CSRF-TOKEN"]');
@@ -86,7 +100,7 @@
 
             return '<tr>' +
                 '<td style="border:1px solid #000;padding:2px 4px;">' + (i + 1) + '</td>' +
-                '<td style="border:1px solid #000;padding:2px 4px;">' + item.name + '</td>' +
+                '<td style="border:1px solid #000;padding:2px 4px;">' + esc(item.name) + '</td>' +
                 '<td style="border:1px solid #000;padding:2px 4px;text-align:center;">' + qty + '</td>' +
                 '<td style="border:1px solid #000;padding:2px 4px;text-align:left;">' + fmt(per) + '</td>' +
                 '<td style="border:1px solid #000;padding:2px 4px;text-align:left;">' + fmt(line) + '</td>' +
@@ -98,18 +112,20 @@
         var total = itemTotal - discount + tax;
 
         var now = new Date();
-        var printTime = now.toLocaleTimeString('fa-IR');
-        var printDate = now.toLocaleDateString('fa-IR');
-        var tableName = (order.table ? order.table.name : '–');
+        var created = order.created_at ? new Date(order.created_at) : now;
+        var companyName = (order.company && order.company.name) ? order.company.name : '';
+        var tableName = (order.table ? order.table.name : 'بدون میز');
         var custName = (order.customer ? order.customer.name : '–');
 
         return '<div style="width:270px;direction:rtl;font-family:Tahoma,sans-serif;font-size:12px;">' +
 
             '<div style="text-align:center;border-bottom:1px dashed #000;padding-bottom:6px;margin-bottom:6px;">' +
-            '<strong style="font-size:15px;">فاکتور مشتری</strong><br>' +
-            'شماره سفارش : ' + order.id + '<br>' +
-            'میز : ' + tableName + ' | مشتری : ' + custName + '<br>' +
-            printDate + ' &nbsp; ' + printTime +
+            (companyName ? '<strong style="font-size:16px;">' + esc(companyName) + '</strong><br>' : '') +
+            '<strong style="font-size:14px;">فاکتور مشتری</strong><br>' +
+            'شماره سفارش : ' + esc(order.id) + '<br>' +
+            'میز : ' + esc(tableName) + ' | مشتری : ' + esc(custName) + '<br>' +
+            'ثبت سفارش : ' + faDate(created) + ' &nbsp; ' + faTime(created) + '<br>' +
+            'چاپ : ' + faDate(now) + ' &nbsp; ' + faTime(now) +
             '</div>' +
 
             '<table style="width:100%;border-collapse:collapse;">' +
