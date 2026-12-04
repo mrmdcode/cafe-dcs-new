@@ -38,6 +38,7 @@ class TemplateData extends Model
         "s_3_i",
         "s_4_i",
         "s_5_i",
+        "brand_color",
     ];
 
     public function company()

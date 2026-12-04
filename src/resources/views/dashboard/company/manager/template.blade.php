@@ -102,6 +102,23 @@
                             @endif
                         </div>
                     </div>
+                    <div class="col-md-6">
+                        <div class="form-group mb-4">
+                            <label class="label" for="brand_color">رنگ سازمانی</label>
+                            <div class="d-flex align-items-center gap-3">
+                                <input type="color" class="form-control form-control-color h-58" id="brand_color" name="brand_color" title="انتخاب رنگ سازمانی" value="{{ old('brand_color', $template->brand_color ?? '#000000') }}">
+                                <code id="brand_color_value" dir="ltr">{{ old('brand_color', $template->brand_color ?? '#000000') }}</code>
+                            </div>
+                            <script>
+                                document.getElementById('brand_color').addEventListener('input', function () {
+                                    document.getElementById('brand_color_value').textContent = this.value;
+                                });
+                            </script>
+                            @error('brand_color')
+                                <small class="text-danger">{{ $message }}</small>
+                            @enderror
+                        </div>
+                    </div>
                 </div>
 
                 <!-- بخش اسلایدر -->

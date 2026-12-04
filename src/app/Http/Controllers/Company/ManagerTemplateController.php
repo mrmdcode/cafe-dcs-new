@@ -48,6 +48,7 @@ class ManagerTemplateController extends Controller
             's_3_i'       => 'nullable|image|mimes:jpg,jpeg,png,webp|max:2048',
             's_4_i'       => 'nullable|image|mimes:jpg,jpeg,png,webp|max:2048',
             's_5_i'       => 'nullable|image|mimes:jpg,jpeg,png,webp|max:2048',
+            'brand_color' => ['nullable', 'regex:/^#[0-9a-fA-F]{6}$/'],
         ]);
 
         $companyId = Auth::user()->company_id;
