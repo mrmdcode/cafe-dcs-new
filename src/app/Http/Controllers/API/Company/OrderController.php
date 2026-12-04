@@ -3,7 +3,9 @@ namespace App\Http\Controllers\API\Company;
 
 use App\Enums\OrderStatus;
 use App\Http\Controllers\Controller;
+use App\Models\InvoiceLayout;
 use App\Models\Order;
+use App\Support\InvoiceAssets;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 
@@ -13,9 +15,16 @@ class OrderController extends Controller
     {
         $this->authorizeCompany($order);
 
-        $order->load(['company:id,name', 'table', 'customer', 'order_recipient', 'menu_item' => fn($q) => $q->withTrashed()]);
+        $order->load([
+            'company:id,name,username,address,phone,image,sm_instagram,sm_website',
+            'table', 'customer', 'order_recipient',
+            'menu_item' => fn($q) => $q->withTrashed(),
+        ]);
 
-        return response()->json($order);
+        return response()->json($order->toArray() + [
+            'invoice_layout' => InvoiceLayout::forCompany($order->company_id),
+            'invoice_assets' => InvoiceAssets::forCompany($order->company),
+        ]);
     }
 
     public function paying(Order $order): JsonResponse

@@ -87,8 +87,16 @@
         btnDelete.classList.toggle('disabled', isPaid);
     }
 
-    // Build customer receipt HTML
+    // Build customer receipt HTML: the cafe's own design (invoice designer)
+    // when available, otherwise the built-in receipt below.
     function buildReceipt(order) {
+        if (window.InvoiceRenderer && order.invoice_layout) {
+            return window.InvoiceRenderer.render(order, order.invoice_layout, order.invoice_assets, { baseUrl: window.location.origin });
+        }
+        return buildDefaultReceipt(order);
+    }
+
+    function buildDefaultReceipt(order) {
         var items = order.menu_item || [];
         var itemTotal = 0;
 

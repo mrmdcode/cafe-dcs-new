@@ -29,6 +29,11 @@
                     شخصی سازی صفحه اصلی </a>
             </li>
             <li class="menu-item open">
+                <a href="{{ route('company.invoice_layout') }}"
+                    class="menu-link @if (Route::current()->getName() == 'company.invoice_layout') active @endif">
+                    طراحی فاکتور </a>
+            </li>
+            <li class="menu-item open">
                 <a href="{{ route('company.category.index') }}"
                     class="menu-link @if (Route::current()->getName() == 'companies.index') active @endif">
                     منو ها

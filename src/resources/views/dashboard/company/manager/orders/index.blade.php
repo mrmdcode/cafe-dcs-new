@@ -319,7 +319,9 @@
 @section('js')
     <script src="{{ asset('/assets/js/qz-tray.js') }}"></script>
     <script src="{{ asset('/assets/js/printer-connection.js') }}"></script>
-    <script src="{{ asset('/assets/js/view-order-actions.js') }}"></script>
+    <script src="{{ asset('/assets/js/vendor/qrcode.js') }}"></script>
+    <script src="{{ asset('/assets/js/invoice-renderer.js') }}?v=2"></script>
+    <script src="{{ asset('/assets/js/view-order-actions.js') }}?v=2"></script>
     <script src="{{ asset('/assets/js/get-menu-items.js') }}"></script>
 @endsection
 @section('css')

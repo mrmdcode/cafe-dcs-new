@@ -73,6 +73,9 @@ Route::prefix('company')->middleware(['auth', 'checkCompanyManager', 'active.com
     Route::post('/orders/store', [\App\Http\Controllers\Company\ManagerOrderController::class, 'store'])->name('company.orders.store');
     Route::get('/template', [\App\Http\Controllers\Company\ManagerTemplateController::class, 'index'])->name('company.template');
     Route::post('/template', [\App\Http\Controllers\Company\ManagerTemplateController::class, 'saveTemplate'])->name('company.template.save');
+    Route::get('/invoice-layout', [\App\Http\Controllers\Company\ManagerInvoiceLayoutController::class, 'index'])->name('company.invoice_layout');
+    Route::post('/invoice-layout', [\App\Http\Controllers\Company\ManagerInvoiceLayoutController::class, 'save'])->name('company.invoice_layout.save');
+    Route::post('/invoice-layout/reset', [\App\Http\Controllers\Company\ManagerInvoiceLayoutController::class, 'reset'])->name('company.invoice_layout.reset');
     Route::get('/customers', [\App\Http\Controllers\Company\ManagerCustomerController::class, 'index'])->name('company.customers');
     Route::get('customer/{customer}/edit', [\App\Http\Controllers\Company\ManagerCustomerController::class, 'edit'])->name('company.customer.edit');
     Route::get('customer/{customer}/orders', [\App\Http\Controllers\Company\ManagerCustomerController::class, 'orders'])->name('company.customer.orders');

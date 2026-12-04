@@ -59,6 +59,13 @@ return [
     'asset_url' => env('ASSET_URL', '/'),
 
     /*
+    | Public online-menu address of a cafe, used by the invoice QR code.
+    | {username} is replaced with the cafe's username,
+    | e.g. MENU_URL="https://menu.example.com/{username}"
+    */
+    'menu_url' => env('MENU_URL'),
+
+    /*
     |--------------------------------------------------------------------------
     | Application Timezone
     |--------------------------------------------------------------------------
