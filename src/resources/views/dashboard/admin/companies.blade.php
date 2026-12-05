@@ -138,9 +138,10 @@
                             <div class="form-group mb-4">
                                 <label class="label">نام کاربری کافه</label>
                                 <div class="form-group position-relative">
-                                    <input type="text" class="form-control text-dark ps-5 h-58" id="username" name="username" placeholder="نام کاربری کافه">
+                                    <input type="text" class="form-control text-dark ps-5 h-58" id="username" name="username" value="{{ old('username') }}" dir="ltr" placeholder="نام کاربری کافه">
                                     <i class="ri-user-line position-absolute top-50 start-0 translate-middle-y fs-20 text-gray-light ps-20"></i>
                                 </div>
+                                @error('username')<small class="text-danger d-block mt-1">{{ $message }}</small>@enderror
                             </div>
                         </div>
                         <div class="col-md-4">
@@ -464,4 +465,11 @@
             });
         }
     </script>
+    @if ($errors->has('username'))
+        <script>
+            document.addEventListener('DOMContentLoaded', function () {
+                bootstrap.Modal.getOrCreateInstance(document.getElementById('create_company')).show();
+            });
+        </script>
+    @endif
 @endsection

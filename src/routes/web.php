@@ -108,3 +108,10 @@ Route::middleware(['auth'])->group(function () {
     Route::post('/subscription/webhook', [\App\Http\Controllers\Company\ManageSubscriptionController::class, 'webhook'])->name('subscription.webhook')->withoutMiddleware(['auth', 'auth:sanctum']);
 });
 Route::get('/{company_username}/check_order/{order_id}-{order_unique_key}', [\App\Http\Controllers\SiteLayoutsController::class, 'check_order'])->name('user.check_order');
+
+// Public cafe website (React app in /frontend). Keep this last: it only
+// matches paths that no route above has taken.
+Route::get('/{username}/{page?}', [\App\Http\Controllers\Site\CafeSiteController::class, 'show'])
+    ->where('username', '[A-Za-z0-9_.-]+')
+    ->where('page', implode('|', \App\Http\Controllers\Site\CafeSiteController::PAGES))
+    ->name('cafe.site');

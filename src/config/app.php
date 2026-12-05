@@ -63,7 +63,8 @@ return [
     | {username} is replaced with the cafe's username,
     | e.g. MENU_URL="https://menu.example.com/{username}"
     */
-    'menu_url' => env('MENU_URL'),
+    // Online menu link (QR code on the invoice). Defaults to the cafe website served by this app.
+    'menu_url' => env('MENU_URL', rtrim(env('APP_URL', ''), '/') . '/{username}/menu'),
 
     /*
     |--------------------------------------------------------------------------

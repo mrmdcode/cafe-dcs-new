@@ -18,6 +18,19 @@ services:
     depends_on:
       - mysql
 
+  # Builds the public cafe website (React, ./frontend) into ./src/public/app,
+  # then exits. Laravel serves its index.html; nginx serves its assets.
+  frontend:
+    image: docker.arvancloud.ir/node:20-alpine
+    container_name: cafe_dcs_frontend_build
+    working_dir: /frontend
+    command: sh -c "npm ci --legacy-peer-deps --no-audit --no-fund && npm run build"
+    volumes:
+      - ./frontend:/frontend
+      - frontend-node-modules:/frontend/node_modules
+      - ./src/public:/src/public
+    restart: "no"
+
   nginx:
     image: docker.arvancloud.ir/nginx:stable-alpine
     container_name: cafe_dcs_nginx_server
@@ -31,7 +44,10 @@ services:
     networks:
       - app-network
     depends_on:
-      - app
+      app:
+        condition: service_started
+      frontend:
+        condition: service_completed_successfully
 
   mysql:
     image: mysql:8.0
@@ -71,3 +87,4 @@ networks:
 volumes:
   mysql-data:
     name: cafe-dcs-v2_mysql-data
+  frontend-node-modules:

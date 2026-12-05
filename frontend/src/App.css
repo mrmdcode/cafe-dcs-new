@@ -1,0 +1,47 @@
+@font-face {
+  font-family: "yekan";
+  src: url("./assets/fonts/IRANYekanWebMedium.woff2");
+}
+
+@font-face {
+  font-family: "vazir";
+  src: url("./assets/fonts/Vazir.ttf");
+}
+
+:root {
+  --scrollbar-color: #09b9bb;
+  --font: "vazir";
+}
+
+* {
+  box-sizing: border-box;
+  padding: 0;
+  margin: 0;
+  outline: none;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-touch-callout: none;
+  font-family: var(--font) !important;
+}
+
+body {
+  width: 100% !important;
+  overflow-x: hidden;
+}
+
+::-webkit-scrollbar {
+  width: 4px;
+  height: 6px;
+  background-color: #fff;
+}
+
+::-webkit-scrollbar-thumb {
+  background-color: var(--scrollbar-color) !important;
+}
+
+.ant-image-preview-switch-left,
+.ant-image-preview-switch-right {
+  direction: ltr;
+}
+.leaflet-bottom.leaflet-right {
+  display: none;
+}

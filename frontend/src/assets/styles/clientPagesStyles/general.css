@@ -1,0 +1,308 @@
+:root {
+  --brand-color: #eab308;
+}
+
+#client-page a {
+  display: block;
+}
+
+#client-page .container-body {
+  height: 4000px;
+}
+
+#client-page .bg-container {
+  margin-top: 30rem;
+  position: relative;
+  width: 100% !important;
+  height: 600px;
+}
+
+#client-page #setInset div {
+  inset: -160px 0px !important;
+}
+
+#client-page .slashBefore::before {
+  float: left;
+  padding-right: 0.5rem;
+  color: var(--brand-color);
+  content: "/";
+}
+
+.ant-select .ant-select-arrow {
+  color: #9ca3af;
+}
+
+#client-page
+  #BookingVip
+  > div.ant-row.gap-11.css-dev-only-do-not-override-11xg00t
+  > div.ant-col.ant-col-5.flex.items-center.gap-2.css-dev-only-do-not-override-11xg00t
+  > div:nth-child(1)
+  > div
+  > div.ant-col.ant-form-item-label.css-dev-only-do-not-override-11xg00t
+  > label,
+#client-page
+  #BookingCafe
+  > div.ant-row.gap-11.css-dev-only-do-not-override-11xg00t
+  > div.ant-col.ant-col-5.flex.items-center.gap-2.css-dev-only-do-not-override-11xg00t
+  > div:nth-child(1)
+  > div
+  > div.ant-col.ant-form-item-label.css-dev-only-do-not-override-11xg00t
+  > label {
+  width: 200% !important;
+  white-space: nowrap !important;
+}
+
+#client-page .ant-input::placeholder,
+#client-page #BookingVip_BookingVip_manyGuests::placeholder,
+#client-page #BookingCafe_BookingCafe_manyGuests::placeholder,
+#client-page .ant-btn-default:disabled,
+#client-page #BookingCafe_BookingCafe_selectTimeIn::placeholder,
+#client-page .ant-picker .ant-picker-input > input::placeholder {
+  color: #9ca3af !important;
+}
+
+.ant-input-number-handler-wrap {
+  display: none !important;
+}
+
+#client-page #BookingVipCustom_BookingVipCustom_message,
+#client-page #BookingCafe_BookingCafe_message,
+#client-page #BookingCafe_BookingCafe_selectTimeIn {
+  color: #fff;
+  background-color: transparent;
+  resize: none;
+}
+
+#client-page .ant-checkbox-checked .ant-checkbox-inner {
+  background-color: var(--brand-color) !important;
+  border-color: var(--brand-color) !important;
+}
+
+#client-page #BookingVip > div > div > div > div > div > div > div,
+#client-page #BookingCafe > div > div > div > div > div > div > div,
+#client-page #BookingVipCustom > div > div > div > div > div > div > div,
+#BookingVipCustom > div > div > div > div > div > div > div > div > div {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 7px;
+}
+
+#client-page
+  .ant-checkbox:not(.ant-checkbox-disabled):hover
+  .ant-checkbox-inner,
+#client-page
+  .ant-checkbox-wrapper:not(.ant-checkbox-wrapper-disabled):hover
+  .ant-checkbox-inner {
+  border-color: var(--brand-color) !important;
+  box-shadow: 0 0 5px 0 var(--brand-color) !important;
+  transition: all 0.4s ease;
+}
+
+#client-page .ant-input-outlined:not(.ant-input-disabled):hover,
+.ant-modal-body .ant-input-outlined:not(.ant-input-disabled):hover,
+#client-page .ant-input:hover,
+.ant-modal-body .ant-input:hover,
+#client-page .ant-input-number:hover,
+.ant-modal-body .ant-input-number:hover,
+#client-page .ant-picker:not(.ant-picker.ant-picker-disabled):hover,
+#client-page .ant-select-outlined:hover,
+#client-page .ant-picker-outlined:hover,
+#client-page .ant-input-affix-wrapper:hover,
+#client-page .ant-input-number-outlined:hover,
+.ant-modal-body .ant-input-number-outlined:hover,
+#client-page .ant-btn-default:not(:disabled):not(.ant-btn-disabled):hover,
+.ant-modal-body .ant-btn-default:not(:disabled):not(.ant-btn-disabled):hover {
+  border-color: var(--brand-color) !important;
+  box-shadow: 0 0 5px 0 var(--brand-color) !important;
+  transition: all 0.4s ease;
+  background-color: transparent !important;
+  color: #fff !important;
+}
+
+#client-page .ant-modal .ant-modal-close {
+  top: 15px !important;
+}
+
+#client-page #searchBox {
+  color: #fff !important;
+  background-color: transparent !important;
+  padding: 9px 11px !important;
+}
+
+#client-page
+  .ant-input-search
+  > .ant-input-group
+  > .ant-input-group-addon:last-child
+  .ant-input-search-button:not(.ant-btn-primary):hover,
+#client-page
+  .ant-input-search
+  > .ant-input-group
+  > .ant-input-group-addon:last-child
+  .ant-input-search-button:not(.ant-btn-primary):active {
+  color: var(--brand-color) !important;
+  border-color: var(--brand-color) !important;
+}
+
+/* .ant-modal .ant-modal-content {
+  overflow-y: scroll !important;
+  height: 29rem;
+  min-height: max-content !important;
+  background-color: #18191b !important;
+}
+.ant-modal .ant-modal-content::-webkit-scrollbar-thumb {
+  border-radius: 50% !important;
+  background-color: var(--brand-color) !important;
+  color: var(--brand-color) !important;
+}
+
+.ant-modal .ant-modal-content::-webkit-scrollbar-corner {
+  background-color: var(--brand-color) !important;
+  color: var(--brand-color) !important;
+}
+
+.ant-modal .ant-modal-content::-webkit-scrollbar-track {
+  background-color: #18191b !important;
+} */
+
+#client-page .ant-input-outlined,
+#client-page .ant-select-outlined,
+#client-page .ant-input-number-outlined,
+.ant-modal-body .ant-input-number-outlined {
+  transition: all 0.4s ease;
+}
+
+#client-page .ant-input-textarea-show-count .ant-input-data-count {
+  bottom: 5px !important;
+  margin-left: 10px !important;
+  color: #fff;
+}
+
+#client-page .ant-input-outlined:focus,
+#client-page .ant-input-number-outlined:focus,
+.ant-modal-body .ant-input-number-outlined:focus,
+#client-page .ant-input:focus-within,
+#client-page .ant-input:focus,
+#client-page .ant-input-affix-wrapper:focus-within {
+  box-shadow: 0 0 5px 0 var(--brand-color) !important;
+}
+
+#client-page .optionsParent .ant-select .ant-select-selector,
+div.ant-col.ant-col-6.px-6.max-\[1200px\]\:w-full.max-\[1200px\]\:max-w-full.css-dev-only-do-not-override-11xg00t
+  > div
+  > div {
+  padding: 16px;
+  border: none;
+  background: transparent;
+  color: #fff !important;
+}
+
+#client-page .ant-select-selection-placeholder,
+#VerifyModal_VerifyModal_code::placeholder {
+  color: #9ca3af !important;
+}
+
+.ant-form-item-label label,
+div.ant-modal-wrap.ant-modal-centered
+  > div
+  > div
+  > div
+  > div
+  > label
+  > span:nth-child(2),
+.ant-modal-close-icon,
+#client-page .ant-picker .ant-picker-input > input {
+  color: #fff !important;
+}
+
+#client-page #BookingVip_BookingVip_manyGuests,
+#client-page #BookingCafe_BookingCafe_manyGuests,
+#client-page .ant-input-number-input {
+  text-align: center !important;
+  padding: 0 !important;
+  color: #fff !important;
+}
+.ant-modal-body .ant-input-number-input {
+  padding: 0 !important;
+  color: #fff !important;
+}
+
+#client-page
+  #client-page
+  .ant-select-single.ant-select-open
+  .ant-select-selection-item {
+  color: #6f6f6f !important;
+}
+
+#client-page .ant-input-outlined:focus,
+#client-page .ant-input-outlined:focus-within,
+#client-page .ant-input-number-outlined:focus,
+.ant-modal-body .ant-input-number-outlined:focus,
+#client-page .ant-input-number-outlined:focus-within,
+.ant-modal-body .ant-input-number-outlined:focus-within,
+#client-page .ant-input:focus,
+.ant-modal-body .ant-input:focus,
+#client-page
+  .ant-picker-focused.ant-picker:not(
+    .ant-picker-status-error,
+    .ant-input-status-error
+  ),
+#client-page .ant-input-affix-wrapper:focus-within,
+#client-page .ant-input-number:focus-within,
+.ant-modal-body .ant-input-number:focus-within,
+#client-page .ant-input:focus-within {
+  border-color: var(--brand-color) !important;
+
+  background-color: transparent !important;
+}
+
+#client-page .ant-popover .ant-popover-title {
+  min-width: 70px !important;
+  margin-bottom: 0px !important;
+  text-align: center !important;
+}
+
+.ant-message .ant-message-notice-wrapper .ant-message-notice-content {
+  background-color: #18191b !important;
+  color: #fff;
+}
+
+#client-page .ant-picker .ant-picker-suffix {
+  color: rgb(255 255 255 / 50%) !important;
+}
+
+#client-page .ant-picker .ant-picker-clear {
+  border-radius: 50% !important;
+}
+
+#client-page
+  #BookingCafe
+  > div.ant-row.max-\[1200px\]\:flex-col.css-dev-only-do-not-override-gzal6t
+  > div.ant-col.ant-col-6.flex.max-\[1200px\]\:w-full.max-\[1200px\]\:max-w-full.items-center.gap-2.css-dev-only-do-not-override-gzal6t
+  > div.ant-form-item.optionsParent.items-start.w-1\/2.css-dev-only-do-not-override-gzal6t
+  > div
+  > div.ant-col.ant-form-item-label.css-dev-only-do-not-override-gzal6t
+  > label {
+  visibility: hidden;
+}
+
+.ant-picker:not(.ant-picker-disabled):not([disabled]).ant-picker-status-error {
+  background-color: transparent;
+}
+
+.ant-btn-primary:not(:disabled):not(.ant-btn-disabled):hover,
+.ant-btn-primary {
+  background-color: var(--brand-color) !important ;
+}
+
+.ant-picker-now-btn:hover {
+  color: var(--brand-color) !important ;
+}
+
+#BookingCafe_BookingCafe_selectTimeOut_help {
+  display: none !important;
+}
+
+.active-tab {
+  background-color: var(--brand-color);
+}

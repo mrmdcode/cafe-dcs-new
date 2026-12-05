@@ -34,6 +34,18 @@ class AdminCompanyActionController extends Controller
     public function store(Request $request)
     {
 //        return $request->all();
+        // The username is the cafe's public address (/{username}/menu), so it must be
+        // URL-safe, unique and must not shadow one of the app's own paths.
+        $request->validate([
+            'username' => [
+                'required', 'string', 'max:50', 'regex:/^[A-Za-z0-9_.-]+$/', 'unique:companies,username',
+                \Illuminate\Validation\Rule::notIn(\App\Http\Controllers\Site\CafeSiteController::RESERVED_USERNAMES),
+            ],
+        ], [
+            'username.regex'  => 'نام کاربری فقط می‌تواند شامل حروف انگلیسی، عدد، نقطه، خط تیره و زیرخط باشد.',
+            'username.unique' => 'این نام کاربری قبلاً استفاده شده است.',
+            'username.not_in' => 'این نام کاربری رزرو شده است.',
+        ]);
         $file = $request->file('image');
         $path = time() . '_' . $request->name . '.' . $file->getClientOriginalExtension();
         Storage::disk('local')->put('public/' . $path, file_get_contents($file));

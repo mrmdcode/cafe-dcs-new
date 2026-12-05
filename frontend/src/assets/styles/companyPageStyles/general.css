@@ -1,0 +1,181 @@
+.section-title-divider {
+  position: relative;
+  margin-bottom: 1rem;
+}
+
+.section-title-divider::before {
+  -webkit-border-radius: 4px;
+  -moz-border-radius: 4px;
+  border-radius: 4px;
+  bottom: -1.2rem;
+  content: "";
+  height: 2px;
+  left: 50%;
+  position: absolute;
+  transform: translateX(-50%);
+  width: 150px;
+}
+
+.section-title-divider::after {
+  border: 4px solid;
+  -webkit-border-radius: 50%;
+  -moz-border-radius: 50%;
+  border-radius: 50%;
+  bottom: -26px;
+  content: "";
+  height: 15px;
+  left: 50%;
+  position: absolute;
+  transform: translateX(-50%);
+  width: 15px;
+}
+
+.button-style {
+  padding: 0.8rem 1.4rem;
+  border-radius: 1.8rem;
+  border: 1px solid #fff;
+  transition: all 0.5s;
+}
+
+#company-landing-page .ant-tabs-nav .ant-tabs-nav-list {
+  width: 100%;
+  display: flex !important;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+#company-landing-page .ant-tabs-ink-bar.ant-tabs-ink-bar-animated {
+  display: none;
+}
+
+#company-landing-page .ant-tabs-nav-wrap > div {
+  overflow-x: auto;
+  padding: 0.5rem 0;
+}
+
+#company-landing-page .ant-tabs-tab {
+  margin: 0 !important;
+  padding: 0.8rem 1.4rem !important;
+  border-radius: 1.8rem;
+  border: 1px solid #09b9bb !important;
+  transition: all 0.5s;
+  color: #09b9bb !important;
+}
+
+#company-landing-page .ant-tabs-tab.ant-tabs-tab-active {
+  background-color: #09b9bb;
+}
+
+#company-landing-page .ant-tabs-tab.ant-tabs-tab-active .ant-tabs-tab-btn {
+  color: #fff !important;
+}
+
+#company-landing-page .ant-tabs-nav::before {
+  border: none !important;
+}
+
+#company-landing-page .ant-image-preview-progress,
+#company-landing-page .phone-number {
+  direction: ltr;
+}
+
+.ant-image-preview-root .ant-image-preview-img {
+  max-width: 70% !important;
+}
+
+.ant-image-mask-info {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.ant-image-preview-switch-right:hover,
+.ant-image-preview-switch-left:hover {
+  background-color: rgba(0, 0, 0, 0.4);
+}
+
+.ant-image-preview-switch-right span svg,
+.ant-image-preview-switch-left span svg {
+  fill: #fff;
+}
+
+.ant-image-preview-close {
+  display: none;
+}
+
+.ant-image-preview-operations,
+.ant-image-preview-switch-left,
+.ant-image-preview-switch-right {
+  background-color: rgba(0, 0, 0, 0.8);
+}
+
+#company-landing-page
+  > main
+  > section:nth-child(12)
+  > div
+  > div.absolute.bg-\[\#000000d3\].p-6.w-full.h-full.flex.justify-center.items-center
+  > div
+  > div.swiper-pagination.swiper-pagination-clickable
+  .swiper-pagination-bullet {
+  background-color: transparent !important;
+  opacity: 1 !important;
+  border: 1px solid #fff;
+  width: 9px !important;
+  height: 9px !important;
+  transition: all 0.2s;
+}
+
+#company-landing-page
+  > main
+  > section:nth-child(12)
+  > div
+  > div.absolute.bg-\[\#000000d3\].p-6.w-full.h-full.flex.justify-center.items-center
+  > div
+  > div.swiper-pagination.swiper-pagination-clickable
+  .swiper-pagination-bullet.swiper-pagination-bullet-active {
+  height: 20px !important;
+  border-radius: 10px;
+}
+
+#company-landing-page .ant-input::placeholder {
+  color: #848484 !important;
+}
+
+#company-landing-page .ant-input-suffix .ant-form-item-feedback-icon {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+#company-landing-page .ant-input-affix-wrapper {
+  border: none !important;
+  border-radius: 0;
+  border-radius: none !important;
+  border-bottom: 1px solid #ccc !important;
+}
+
+#company-landing-page .ant-form-item-explain-error {
+  margin-top: 0.4rem;
+}
+
+#company-landing-page .name-email-con .ant-form-item {
+  height: 3rem;
+}
+
+#company-landing-page .leaflet-popup-content {
+  text-align: center;
+}
+
+@media (min-width: 320px) {
+  .ant-tabs-nav {
+    width: auto;
+  }
+}
+
+@media (min-width: 481px) {
+  .ant-tabs-nav {
+    width: 25rem;
+  }
+}

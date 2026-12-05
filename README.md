@@ -110,3 +110,26 @@ docker compose exec app bash
 ```bash
 docker compose exec app php -m
 ```
+
+---
+
+## Cafe Website (frontend/)
+
+The public cafe website (landing, menu, booking) is a React + Vite app in `frontend/`
+(moved here from the `Reserve-panel` repo, branch `Pouria`). It is served by this same app:
+
+- `/{username}`, `/{username}/menu`, `/{username}/about-us`, `/{username}/booking-cafe`, `/{username}/booking-vip`
+  are answered by Laravel (`CafeSiteController`) with the built `index.html`, only for active cafes
+  with the menu plan (others get 404). It reads `/api/{username}` and `/api/{username}/menu`.
+- The build goes to `src/public/app/` (git-ignored). `docker compose up -d` runs the `frontend`
+  service, which builds it once and exits; nginx starts after it. To rebuild after frontend changes:
+
+```bash
+docker compose run --rm frontend
+```
+
+- Local development: `cd frontend && npm install --legacy-peer-deps && npm run dev`
+  (uses the live API, see `frontend/.env.development`).
+- The invoice QR code links to `APP_URL/{username}/menu` unless `MENU_URL` is set.
+- Cafe usernames may only contain `A-Z a-z 0-9 . _ -` and cannot be one of the app's own paths
+  (`CafeSiteController::RESERVED_USERNAMES`).

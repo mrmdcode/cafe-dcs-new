@@ -1,0 +1,9 @@
+.item-image-modal .ant-modal-content .ant-modal-footer {
+    display: none !important;
+}
+
+.item-image-modal .ant-modal-content {
+    height: max-content !important;
+    background-color: #141B1C;
+    width: 25rem;
+}
