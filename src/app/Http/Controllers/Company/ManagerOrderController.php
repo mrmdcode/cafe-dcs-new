@@ -65,11 +65,31 @@ class ManagerOrderController extends Controller
                 }
             )
 
-        // Status filters
+        // Status filters ("paid=1" is the old link: finished or paid)
             ->when($request->filled('paid'), fn($query) => $query->statusPaid())
+            ->when(
+                $status = OrderStatus::tryFrom((string) $request->query('status')),
+                fn($query) => $query->where('status', $status->value)
+            )
 
             ->latest()
-            ->paginate(50);
+            ->paginate(50)
+            ->withQueryString();
+
+        // Today at a glance (status cards on top of the page)
+        $todayCounts = Order::where('company_id', $user->company_id)
+            ->today()
+            ->selectRaw('status, count(*) as total')
+            ->groupBy('status')
+            ->pluck('total', 'status');
+
+        $todaySales = (int) \Illuminate\Support\Facades\DB::table('item_order')
+            ->join('orders', 'orders.id', '=', 'item_order.order_id')
+            ->where('orders.company_id', $user->company_id)
+            ->whereNull('orders.deleted_at')
+            ->where('orders.created_at', '>=', Carbon::today())
+            ->where('orders.status', '!=', OrderStatus::Cancelled->value)
+            ->sum(\Illuminate\Support\Facades\DB::raw('item_order.per * item_order.qty'));
 
         $menus = $company->Menu->map(fn($menu) => [
             'id'        => $menu->id,
@@ -87,9 +107,11 @@ class ManagerOrderController extends Controller
         });
 
         return view('dashboard.company.manager.orders.index', [
-            'orders' => $orders,
-            'tables' => $tables,
-            'menus'  => $menus,
+            'orders'      => $orders,
+            'tables'      => $tables,
+            'menus'       => $menus,
+            'todayCounts' => $todayCounts,
+            'todaySales'  => $todaySales,
         ]);
     }
 

@@ -4,6 +4,8 @@ namespace App\Http\Controllers\Auth;
 
 use App\Http\Controllers\Controller;
 use Illuminate\Foundation\Auth\AuthenticatesUsers;
+use Illuminate\Http\Request;
+use Illuminate\Validation\ValidationException;
 
 class LoginController extends Controller
 {
@@ -36,5 +38,21 @@ class LoginController extends Controller
     {
         $this->middleware('guest')->except('logout');
         $this->middleware('auth')->only('logout');
+    }
+
+    /**
+     * Suspended or dismissed staff may not sign in, even with the right password.
+     */
+    protected function authenticated(Request $request, $user)
+    {
+        if (method_exists($user, 'isBlocked') && $user->isBlocked()) {
+            $this->guard()->logout();
+            $request->session()->invalidate();
+            $request->session()->regenerateToken();
+
+            throw ValidationException::withMessages([
+                $this->username() => 'حساب کاربری شما غیرفعال شده است. با مدیر کافه تماس بگیرید.',
+            ]);
+        }
     }
 }

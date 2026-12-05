@@ -25,7 +25,8 @@ Route::post('/subscribe_mail', function (\Illuminate\Support\Facades\Request $re
     return $request->all();
 })->name('home.subscribe_mail');
 
-Auth::routes();
+// Accounts are created by the admin (cafes) and by cafe managers (staff); no public sign-up.
+Auth::routes(['register' => false]);
 
 Route::middleware(['active.company.subscription'])->get('/home', [App\Http\Controllers\HomeController::class, 'index'])->name('home');
 Route::prefix('admin')->middleware(['auth', 'checkAdmin'])->group(function () {
@@ -38,9 +39,11 @@ Route::prefix('admin')->middleware(['auth', 'checkAdmin'])->group(function () {
 Route::prefix('company')->middleware(['auth', 'checkCompanyManager', 'active.company.subscription'])->group(function () {
     Route::get('/', [\App\Http\Controllers\Company\ManagerActionController::class, 'dashboard'])->name('company.manager.dashboard');
     Route::resource('employee', \App\Http\Controllers\Company\ManagerEmployeeController::class)->names('company.employee');
-    Route::get('employee/{employee}/de_suspension', [\App\Http\Controllers\Company\ManagerEmployeeController::class, 'de_suspension'])->name('company.employee.de_suspension');
-    Route::get('employee/{employee}/dismissal', [\App\Http\Controllers\Company\ManagerEmployeeController::class, 'dismissal'])->name('company.employee.dismissal');
-    Route::get('employee/{employee}/suspension', [\App\Http\Controllers\Company\ManagerEmployeeController::class, 'suspension'])->name('company.employee.suspension');
+    // State changes are POST (a GET link could be triggered by any page the manager opens).
+    Route::post('employee/{employee}/de_suspension', [\App\Http\Controllers\Company\ManagerEmployeeController::class, 'de_suspension'])->name('company.employee.de_suspension');
+    Route::post('employee/{employee}/dismissal', [\App\Http\Controllers\Company\ManagerEmployeeController::class, 'dismissal'])->name('company.employee.dismissal');
+    Route::post('employee/{employee}/suspension', [\App\Http\Controllers\Company\ManagerEmployeeController::class, 'suspension'])->name('company.employee.suspension');
+    Route::post('employee/{employee}/reset_password', [\App\Http\Controllers\Company\ManagerEmployeeController::class, 'reset_password'])->name('company.employee.reset_password');
     Route::apiResource('category', \App\Http\Controllers\Company\ManagerCategoryController::class)->names('company.category');
     Route::apiResource('menu', \App\Http\Controllers\Company\ManagerMenuController::class)->names('company.menu');
     Route::get('menu/{menu}/sor_hide', [\App\Http\Controllers\Company\ManagerMenuController::class, 'sor_hide'])->name('company.menu.sor_hide');

@@ -1,81 +1,139 @@
-@extends('Layouts.app')
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noindex">
+    <title>ورود | Digital Coffee</title>
+    <link rel="stylesheet" href="{{ asset('assets/css/remixicon.css') }}">
+    <link rel="stylesheet" href="{{ asset('assets/css/style.css') }}">
+    <link rel="stylesheet" href="{{ asset('assets/css/auth.css') }}?v=1">
+    <link rel="icon" type="image/png" href="{{ asset('assets/images/favicon.png') }}">
+</head>
+<body class="auth-page">
 
-@section('content')
+<main class="auth-shell">
+    {{-- brand side --}}
+    <section class="auth-brand" aria-hidden="true">
+        <div class="auth-brand__glow"></div>
+        <div class="auth-brand__top">
+            <img src="{{ asset('img/logo.png') }}" alt="" class="auth-brand__logo">
+        </div>
+        <div class="auth-brand__body">
+            <span class="auth-brand__icon"><i class="ri-cup-line"></i></span>
+            <h1>مدیریت کافه، ساده و یکجا</h1>
+            <p>سفارش‌ها، صندوق، پرسنل، منوی آنلاین و فاکتور؛ همه در یک پنل.</p>
+            <ul class="auth-brand__features">
+                <li><i class="ri-flashlight-line"></i> ثبت سفارش سریع سر میز</li>
+                <li><i class="ri-printer-line"></i> چاپ فاکتور با طرح دلخواه</li>
+                <li><i class="ri-bar-chart-2-line"></i> گزارش مالی لحظه‌ای</li>
+            </ul>
+        </div>
+        <div class="auth-brand__foot" dir="ltr">© Digital Coffee</div>
+    </section>
 
-    <div class="m-auto mw-510 py-5">
-        <form method="post" action="{{route('login')}}">
+    {{-- form side --}}
+    <section class="auth-form-side">
+        <form method="post" action="{{ route('login') }}" class="auth-card" id="login-form" novalidate>
             @csrf
+            <img src="{{ asset('img/logo.png') }}" alt="Digital Coffee" class="auth-card__logo d-lg-none">
 
-            <div class="d-flex align-items-center gap-4 mb-3">
-                <h4 class="fs-3 mb-0">شروع کنید.</h4>
-                <a href="index.html">
-                    <img src="assets/images/logo.svg" alt="logo">
-                </a>
-            </div>
-            <p class="fs-18 mb-5">حساب کاربری ندارید؟ <a href="register.html" class="text-decoration-none text-primary">ثبت نام</a></p>
-            <div class="d-sm-flex gap-3 mb-4">
-                <a href="https://www.google.com/" target="_blank" class="btn btn-outline-primary fs-16 fw-semibold text-dark heading-fornt py-2 py-md-3 px-4 hover-white w-sm-100">
-                    <img src="assets/images/google.svg" alt="google">
-                    <span class="ms-2">ورود از طریق گوگل</span>
-                </a>
-                <a href="https://www.facebook.com/" target="_blank" class="btn btn-primary fs-16 fw-semibold text-dark heading-fornt py-2 py-md-3 px-4 text-white w-sm-100 mt-3 mt-sm-0">
-                    <img src="assets/images/facebook.svg" alt="google">
-                    <span class="ms-2">ورود از طریق فیس بوک</span>
-                </a>
-            </div>
-            <span class="d-block fs-18 fw-semibold text-center or mb-4">
-            <span class="bg-body-bg d-inline-block py-1 px-3">یا</span>
-            </span>
-            <div class="card bg-white border-0 rounded-10 mb-4">
+            <h2 class="auth-card__title">خوش آمدید 👋</h2>
+            <p class="auth-card__subtitle">برای ورود به پنل، ایمیل و رمز عبور خود را وارد کنید.</p>
 
-                <div class="card-body p-4">
-                    <div class="form-group mb-4">
-                        <label class="label">ایمیل</label>
-                        <input type="email" class="form-control h-58 @error('email') is-invalid @enderror" name="email" value="{{ old('email') }}" required autocomplete="email" autofocus placeholder="ایمیل خود را وارد کنید">
-                    </div>
-                    <div class="form-group mb-0">
-                        <label class="label">گذرواژه</label>
-                        <div class="form-group">
-                            <div class="password-wrapper position-relative">
-                                <input type="password" id="password" class="form-control h-58 text-dark" name="password" placeholder="رمز عبور را وارد کنید">
-                                <i style="color: #A9A9C8; font-size: 16px; left: 15px !important;" class="ri-eye-off-line password-toggle-icon translate-middle-y top-50 end-0 position-absolute" aria-hidden="true"></i>
-
-                            </div>
-                        </div>
+            @if ($errors->any())
+                <div class="auth-alert" role="alert">
+                    <i class="ri-error-warning-line"></i>
+                    <div>
+                        @foreach ($errors->unique() as $message)
+                            <div>{{ $message }}</div>
+                        @endforeach
                     </div>
                 </div>
-                <div class="card-footer">
-                    @error('email')
-                    <span class="" role="">
-                        <b>{{ $message }}</b>
-                    </span>
-                    @enderror
-                    @error('password')
-                    <span class="" role="">
-                        <b>{{ $message }}</b>
-                    </span>
-                    @enderror
+            @endif
+            @if (session('status'))
+                <div class="auth-alert auth-alert--ok" role="status">
+                    <i class="ri-checkbox-circle-line"></i>
+                    <div>{{ session('status') }}</div>
                 </div>
-            </div>
-            <div class="d-sm-flex justify-content-between mb-4">
-                <div class="form-check">
-                    <input class="form-check-input position-relative" style="top: 1.1px;" type="checkbox" name="remember" id="remember" {{ old('remember') ? 'checked' : '' }}>
-                    <label class="form-check-label fs-16 text-gray-light" for="flexCheckDefault">
-                        مرا به خاطر بسپار
-                    </label>
-                </div>
+            @endif
 
-                <a href="{{ route('password.request') }}" class="fs-16 text-primary text-decoration-none mt-2 mt-sm-0 d-block">
-                    فراموشی گذرواژه؟
-                </a>
+            <label class="auth-label" for="email">ایمیل</label>
+            <div class="auth-field @error('email') is-invalid @enderror">
+                <i class="ri-mail-line"></i>
+                <input type="email" id="email" name="email" value="{{ old('email') }}" dir="ltr"
+                       required autocomplete="username" autofocus placeholder="name@example.com">
             </div>
-            <button class="btn btn-primary fs-16 fw-semibold text-dark heading-fornt py-2 py-md-3 px-4 text-white w-100">
-                ورود
+
+            <label class="auth-label" for="password">رمز عبور</label>
+            <div class="auth-field @error('password') is-invalid @enderror">
+                <i class="ri-lock-2-line"></i>
+                <input type="password" id="password" name="password" dir="ltr" required
+                       autocomplete="current-password" placeholder="••••••••">
+                <button type="button" class="auth-field__toggle" id="toggle-password" aria-label="نمایش رمز عبور">
+                    <i class="ri-eye-off-line"></i>
+                </button>
+            </div>
+            <div class="auth-caps" id="caps-warning" hidden><i class="ri-keyboard-line"></i> Caps Lock روشن است</div>
+
+            <div class="auth-row">
+                <label class="auth-check" for="remember">
+                    <input type="checkbox" name="remember" id="remember" {{ old('remember') ? 'checked' : '' }}>
+                    <span>مرا به خاطر بسپار</span>
+                </label>
+                @if (Route::has('password.request'))
+                    <a href="{{ route('password.request') }}" class="auth-link">رمز عبور را فراموش کرده‌اید؟</a>
+                @endif
+            </div>
+
+            <button type="submit" class="auth-submit" id="login-submit">
+                <span class="auth-submit__text">ورود به پنل</span>
+                <span class="auth-submit__spinner" aria-hidden="true"></span>
             </button>
+
+            <p class="auth-help">حساب کاربری پرسنل را مدیر کافه می‌سازد. اگر رمز خود را ندارید، از مدیر کافه بخواهید.</p>
         </form>
-    </div>
-@endsection
+    </section>
+</main>
 
+<script>
+    (function () {
+        var form = document.getElementById('login-form');
+        var pass = document.getElementById('password');
+        var toggle = document.getElementById('toggle-password');
+        var caps = document.getElementById('caps-warning');
+        var submit = document.getElementById('login-submit');
 
+        toggle.addEventListener('click', function () {
+            var show = pass.type === 'password';
+            pass.type = show ? 'text' : 'password';
+            toggle.querySelector('i').className = show ? 'ri-eye-line' : 'ri-eye-off-line';
+            toggle.setAttribute('aria-label', show ? 'پنهان کردن رمز عبور' : 'نمایش رمز عبور');
+            pass.focus();
+        });
 
+        ['keydown', 'keyup'].forEach(function (type) {
+            pass.addEventListener(type, function (e) {
+                if (e.getModifierState) caps.hidden = !e.getModifierState('CapsLock');
+            });
+        });
 
+        form.addEventListener('submit', function (e) {
+            if (!form.checkValidity()) {
+                e.preventDefault();
+                form.reportValidity();
+                return;
+            }
+            submit.disabled = true;
+            submit.classList.add('is-loading');
+        });
+
+        // Coming back with the browser's back button must not leave the button stuck.
+        window.addEventListener('pageshow', function () {
+            submit.disabled = false;
+            submit.classList.remove('is-loading');
+        });
+    })();
+</script>
+</body>
+</html>

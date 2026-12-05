@@ -5,180 +5,195 @@
 @section('top_menu')
     @include('dashboard.company.manager._partial._topMenu')
 @endsection
+@section('title', 'سفارش‌ها')
 @section('content')
-    <!-- Search row -->
-    <form method="GET" action="{{ request()->url() }}">
-        <div class="row mx-1 bg-body-secondary mb-4 rounded-3 py-3 g-2 align-items-center">
-            <div class="col-md-3">
-                <div class="d-flex align-items-center gap-2">
-                    <label class="col-form-label text-nowrap mb-0 small">
-                        نام مشتری :
-                    </label>
-                    <input type="text" class="form-control form-control-sm text-dark bg-light" name="customer_name"
-                        value="{{ request('customer_name') }}">
-                </div>
-            </div>
+@php
+    $statuses = \App\Enums\OrderStatus::cases();
+    $activeStatus = request('status');
+    $period = request('today') ? 'today' : (request('yesterday') ? 'yesterday' : (request('older') ? 'older' : ''));
+    $hasFilters = request()->hasAny(['customer_name', 'location', 'invoice', 'today', 'yesterday', 'older', 'paid', 'status', 'date_from', 'date_to']);
+    $statusIcon = ['registration' => 'ri-file-add-line', 'edit' => 'ri-edit-2-line', 'finish' => 'ri-restaurant-line', 'paid' => 'ri-checkbox-circle-line', 'cancelled' => 'ri-close-circle-line'];
+    $statusTone = ['registration' => 'gray', 'edit' => 'amber', 'finish' => 'blue', 'paid' => 'green', 'cancelled' => 'red'];
+    $fmtDate = new \IntlDateFormatter('fa_IR@calendar=persian', \IntlDateFormatter::NONE, \IntlDateFormatter::NONE, config('app.timezone'), \IntlDateFormatter::TRADITIONAL, 'd MMMM');
+    $when = function ($date) use ($fmtDate) {
+        if (! $date) return '';
+        $time = $date->format('H:i');
+        if ($date->isToday()) return "امروز، $time";
+        if ($date->isYesterday()) return "دیروز، $time";
+        return $fmtDate->format($date) . "، $time";
+    };
+    // Keep the search fields when a period / status chip is clicked, and the reverse.
+    $keep = fn (array $extra, array $drop = []) => request()->fullUrlWithQuery(array_fill_keys(array_merge(['page', 'today', 'yesterday', 'older', 'paid'], $drop), null) + $extra);
+@endphp
 
-            <div class="col-md-3">
-                <div class="d-flex align-items-center gap-2">
-                    <label class="col-form-label text-nowrap mb-0 small">
-                        میز :
-                    </label>
-
-                    <input type="text" class="form-control form-control-sm text-dark bg-light" name="location"
-                        value="{{ request('location') }}">
-                </div>
-            </div>
-
-            <div class="col-md-3">
-                <div class="d-flex align-items-center gap-2">
-                    <label class="col-form-label text-nowrap mb-0 small">
-                        شماره فاکتور :
-                    </label>
-
-                    <input type="text" class="form-control form-control-sm text-dark bg-light" name="invoice"
-                        value="{{ request('invoice') }}">
-                </div>
-            </div>
-
-            <div class="col-md-3 d-flex justify-content-center">
-                <button type="submit" class="btn btn-primary btn-sm w-75">
-                    اعمال فیلترها
-                </button>
-            </div>
+<div class="mp-page">
+    <div class="mp-head">
+        <div>
+            <h3 class="mp-title">سفارش‌ها</h3>
+            <p class="mp-subtitle">همه سفارش‌های کافه؛ جستجو، فاکتور و تغییر وضعیت.</p>
         </div>
-    </form>
-
-    <!-- Filter row -->
-    <div class="row mx-1 bg-body-secondary mb-4 rounded-3 pt-3 pb-1">
-        <form method="GET" action="{{ request()->url() }}" class="mb-3">
-            <!-- Time preset buttons -->
-            <div class="col-md-4 d-flex pb-2 gap-2">
-                <button type="submit" name="today" value="1"
-                    class="btn @if (request('today')) btn-primary @else btn-outline-primary @endif">
-                    امروز
-                </button>
-                <button type="submit" name="yesterday" value="1"
-                    class="btn @if (request('yesterday')) btn-primary @else btn-outline-primary @endif">
-                    دیروز
-                </button>
-                <button type="submit" name="older" value="1"
-                    class="btn @if (request('older')) btn-primary @else btn-outline-primary @endif">
-                    سفارش های قدیمی
-                </button>
-                <button type="submit" name="paid" value="1"
-                    class="btn @if (request('paid')) btn-success @else btn-outline-success @endif">
-                    پرداخت شده
-                </button>
-            </div>
-        </form>
-        {{-- <!-- Custom date range (remove disabled to enable) -->
-            <div class="col-md-2">
-                <div class="form-group d-flex mb-0">
-                    <label class="col-form-label">از تاریخ</label>
-                    <input type="date" name="date_from" value="{{ request('date_from') }}"
-                        class="form-control-sm text-dark ps-5 h-58">
-                </div>
-            </div>
-            <div class="col-md-2">
-                <div class="form-group d-flex mb-0">
-                    <label class="col-form-label">تا تاریخ</label>
-                    <input type="date" name="date_to" value="{{ request('date_to') }}"
-                        class="form-control-sm text-dark ps-5 h-58">
-                </div>
-            </div>
-            <div class="col-md-2">
-                <button type="submit" class="btn btn-outline-success">انتخاب زمان منتخب</button>
-            </div> --}}
-    </div>
-
-    <div class="row mx-1 bg-body-secondary mb-4 rounded-3 pt-3 pb-3">
-        <div class="col-md-3">
-            <div class="form-group d-flex mb-0">
-                <button type="button" class="btn btn-outline-secondary btn-sm" onclick="QZPrinter.changePrinter()">
-                    <i class="mdi mdi-printer"></i> تغییر پرینتر
-                </button>
-            </div>
+        <div class="mp-head__actions">
+            <button type="button" class="mp-btn mp-btn--ghost" onclick="QZPrinter.changePrinter()"><i class="ri-printer-line"></i> تغییر پرینتر</button>
+            <button type="button" class="mp-btn mp-btn--primary" data-bs-toggle="modal" data-bs-target="#add_order"><i class="ri-add-line"></i> سفارش جدید</button>
         </div>
     </div>
 
-    <div class="row mx-1">
-        <div class="card bg-white border-0 ">
-            <div class="card-body">
-                <div class="d-flex justify-content-between align-items-center mb-3">
-                    <h4 class="mt-0 header-title mb-0">سفارش ها</h4>
+    @if (session('success'))
+        <div class="mp-alert mp-alert--ok"><i class="ri-checkbox-circle-line"></i><span>{{ session('success') }}</span></div>
+    @endif
+    @if (session('error'))
+        <div class="mp-alert mp-alert--error"><i class="ri-error-warning-line"></i><span>{{ session('error') }}</span></div>
+    @endif
 
-                    <button class="btn btn-outline-success" data-bs-toggle="modal" data-bs-target="#add_order">
-                        افزودن سفارش
-                    </button>
+    {{-- today at a glance; each card filters today's orders by that status --}}
+    <div class="mp-stats">
+        <a class="mp-stat {{ $period === 'today' && ! $activeStatus ? 'is-active' : '' }}" href="{{ route('company.order.index', ['today' => 1]) }}">
+            <span class="mp-stat__icon mp-tone-violet"><i class="ri-shopping-bag-3-line"></i></span>
+            <div><b>{{ number_format($todayCounts->sum()) }}</b><small>سفارش امروز</small></div>
+        </a>
+        <div class="mp-stat">
+            <span class="mp-stat__icon mp-tone-green"><i class="ri-money-dollar-circle-line"></i></span>
+            <div><b>{{ number_format($todaySales) }}</b><small>جمع سفارش‌های امروز (تومان)</small></div>
+        </div>
+        @foreach (['registration', 'finish', 'paid', 'cancelled'] as $key)
+            @php $case = \App\Enums\OrderStatus::from($key); @endphp
+            <a class="mp-stat {{ $period === 'today' && $activeStatus === $key ? 'is-active' : '' }}" href="{{ route('company.order.index', ['today' => 1, 'status' => $key]) }}">
+                <span class="mp-stat__icon mp-tone-{{ $statusTone[$key] }}"><i class="{{ $statusIcon[$key] }}"></i></span>
+                <div><b>{{ number_format($todayCounts[$key] ?? 0) }}</b><small>{{ $case->label() }} امروز</small></div>
+            </a>
+        @endforeach
+    </div>
+
+    <div class="mp-card">
+        <div class="mp-filters">
+            <form method="GET" action="{{ request()->url() }}" class="mp-filters__row">
+                @foreach (['today', 'yesterday', 'older', 'status'] as $k)
+                    @if (request()->filled($k))<input type="hidden" name="{{ $k }}" value="{{ request($k) }}">@endif
+                @endforeach
+                <div class="mp-search">
+                    <i class="ri-hashtag"></i>
+                    <input type="search" name="invoice" value="{{ request('invoice') }}" placeholder="شماره سفارش یا کد فاکتور" dir="auto">
                 </div>
-
-                @if (session('success'))
-                    <div class="alert alert-success">{{ session('success') }}</div>
+                <input type="search" class="mp-field-sm" name="customer_name" value="{{ request('customer_name') }}" placeholder="نام مشتری">
+                <input type="search" class="mp-field-sm" name="location" value="{{ request('location') }}" placeholder="میز">
+                <button type="submit" class="mp-btn mp-btn--soft"><i class="ri-search-line"></i> جستجو</button>
+                @if ($hasFilters)
+                    <a href="{{ request()->url() }}" class="mp-btn mp-btn--ghost"><i class="ri-close-line"></i> حذف فیلترها</a>
                 @endif
-                @if (session('error'))
-                    <div class="alert alert-danger">{{ session('error') }}</div>
-                @endif
+            </form>
 
-                <div class="default-table-area recent-orders">
-                    <div class="table-responsive">
-                        <table class="table">
-                            <thead>
-                                <tr>
-                                    <th>#</th>
-                                    <th>مشتری</th>
-                                    <th>میز</th>
-                                    <th>فاکتور</th>
-                                    <th>هزینه نهایی سفارش</th>
-                                    <th>سفارش گیرنده</th>
-                                    <th>وضعیت</th>
-                                    <th>عملیات</th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                @forelse ($orders as $index => $order)
-                                    @php
-                                        $total = $order->menu_item->sum(
-                                            fn($item) => $item->pivot->per * $item->pivot->qty,
-                                        );
-                                    @endphp
-                                    <tr>
-                                        <td>{{ $index + 1 }}</td>
-                                        <td>{{ $order->customer->name ?? '' }}</td>
-                                        <td>{{ $order->table->id ?? '' }} - {{ $order->table->name ?? '' }}</td>
-                                        <td>
-                                            <a href="/company/orders/{{ $order->id }}/{{ $order->unique_key }}/factor"
-                                                target="_blank" class="btn btn-sm btn-success">فاکتور</a>
-                                        </td>
-                                        <td>{{ number_format($total) }}</td>
-                                        <td>{{ $order->order_recipient->name ?? '' }}
-                                            {{ $order->order_recipient->family ?? '' }}</td>
-                                        <td><span class="badge bg-{{ $order->status->color() }}">
-                                                {{ $order->status->label() }}
-                                            </span></td>
-                                        <td>
-                                            <button class="btn btn-primary view-btn" data-id="{{ $order->id }}"
-                                                data-key="{{ $order->unique_key }}">
-                                                نمایش
-                                            </button>
-                                            <a href="{{ route('company.orders.edit', $order) }}"
-                                                class="btn btn-warning {{ in_array($order->getRawOriginal('status'), ['finish', 'paid']) ? 'disabled' : '' }}">
-                                                ویرایش
-                                            </a>
-                                        </td>
-                                    </tr>
-                                @empty
-                                    <tr>
-                                        <td colspan="8">سفارشی پیدا نشد</td>
-                                    </tr>
-                                @endforelse
-                            </tbody>
-                        </table>
-                    </div>
+            <div class="mp-filters__row">
+                <span class="mp-filters__label">زمان:</span>
+                <div class="mp-chips">
+                    <a class="mp-chip {{ $period === '' ? 'is-active' : '' }}" href="{{ $keep([]) }}">همه</a>
+                    <a class="mp-chip {{ $period === 'today' ? 'is-active' : '' }}" href="{{ $keep(['today' => 1]) }}">امروز</a>
+                    <a class="mp-chip {{ $period === 'yesterday' ? 'is-active' : '' }}" href="{{ $keep(['yesterday' => 1]) }}">دیروز</a>
+                    <a class="mp-chip {{ $period === 'older' ? 'is-active' : '' }}" href="{{ $keep(['older' => 1]) }}">قدیمی‌تر</a>
+                </div>
+                <span class="mp-filters__label ms-md-3">وضعیت:</span>
+                <div class="mp-chips">
+                    <a class="mp-chip {{ ! $activeStatus && ! request('paid') ? 'is-active' : '' }}" href="{{ request()->fullUrlWithQuery(['status' => null, 'paid' => null, 'page' => null]) }}">همه</a>
+                    @foreach ($statuses as $case)
+                        <a class="mp-chip {{ $activeStatus === $case->value ? 'is-active' : '' }}" href="{{ request()->fullUrlWithQuery(['status' => $case->value, 'paid' => null, 'page' => null]) }}">{{ $case->label() }}</a>
+                    @endforeach
                 </div>
             </div>
         </div>
+
+        @if ($orders->count())
+            <div class="table-responsive">
+                <table class="mp-table">
+                    <thead>
+                    <tr>
+                        <th>سفارش</th>
+                        <th>مشتری</th>
+                        <th>میز</th>
+                        <th>مبلغ</th>
+                        <th>سفارش‌گیرنده</th>
+                        <th>وضعیت</th>
+                        <th class="text-end">عملیات</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    @foreach ($orders as $order)
+                        @php
+                            $total = $order->menu_item->sum(fn ($item) => $item->pivot->per * $item->pivot->qty);
+                            $itemsCount = $order->menu_item->sum(fn ($item) => $item->pivot->qty);
+                            $raw = $order->getRawOriginal('status');
+                            $closed = in_array($raw, ['finish', 'paid', 'cancelled'], true) || $order->trashed();
+                        @endphp
+                        <tr class="{{ $order->trashed() ? 'is-deleted' : '' }}">
+                            <td>
+                                <span class="mp-order-no">#{{ $order->id }}</span>
+                                <span class="mp-order-time">{{ $when($order->created_at) }}</span>
+                            </td>
+                            <td>
+                                @if ($order->customer)
+                                    <b>{{ $order->customer->name }}</b>
+                                    @if ($order->customer->phone)<span class="mp-order-time" dir="ltr">{{ $order->customer->phone }}</span>@endif
+                                @else
+                                    <span class="text-muted">مهمان</span>
+                                @endif
+                            </td>
+                            <td>
+                                @if ($order->table)
+                                    <span class="mp-badge mp-tone-violet"><i class="ri-table-line"></i> {{ $order->table->name }}</span>
+                                @else
+                                    <span class="mp-badge mp-tone-gray"><i class="ri-takeaway-line"></i> بیرون‌بر</span>
+                                @endif
+                            </td>
+                            <td>
+                                <span class="mp-money">{{ number_format($total) }}<small>تومان</small></span>
+                                <span class="mp-order-time">{{ $itemsCount }} قلم</span>
+                            </td>
+                            <td>{{ trim(($order->order_recipient->name ?? '') . ' ' . ($order->order_recipient->family ?? '')) ?: '—' }}</td>
+                            <td>
+                                @if ($order->trashed())
+                                    <span class="mp-badge mp-tone-red"><span class="mp-dot"></span>حذف شده</span>
+                                @else
+                                    <span class="mp-badge mp-tone-{{ $statusTone[$raw] ?? 'gray' }}"><span class="mp-dot"></span>{{ $order->status->label() }}</span>
+                                @endif
+                            </td>
+                            <td class="text-end">
+                                <div class="mp-actions">
+                                    <button type="button" class="mp-btn mp-btn--sm mp-btn--soft view-btn" data-id="{{ $order->id }}" data-key="{{ $order->unique_key }}">
+                                        <i class="ri-eye-line"></i> جزئیات
+                                    </button>
+                                    <a href="{{ route('company.orders.edit', $order) }}" class="mp-icon-btn {{ $closed ? 'is-disabled' : '' }}"
+                                       title="{{ $closed ? 'سفارش بسته شده و قابل ویرایش نیست' : 'ویرایش' }}" @if ($closed) aria-disabled="true" tabindex="-1" style="pointer-events:none;opacity:.35" @endif>
+                                        <i class="ri-edit-line"></i>
+                                    </a>
+                                    <a href="{{ route('company.orders.factor', [$order->id, $order->unique_key]) }}" target="_blank" class="mp-icon-btn" title="فاکتور">
+                                        <i class="ri-file-text-line"></i>
+                                    </a>
+                                </div>
+                            </td>
+                        </tr>
+                    @endforeach
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="mp-pagination">
+                <span>نمایش {{ number_format($orders->firstItem()) }} تا {{ number_format($orders->lastItem()) }} از {{ number_format($orders->total()) }} سفارش</span>
+                {{ $orders->onEachSide(1)->links('pagination::bootstrap-5') }}
+            </div>
+        @else
+            <div class="mp-empty">
+                <i class="ri-file-search-line"></i>
+                @if ($hasFilters)
+                    <h5>سفارشی با این فیلترها پیدا نشد</h5>
+                    <p>فیلترها را تغییر دهید یا همه را حذف کنید.</p>
+                    <a href="{{ request()->url() }}" class="mp-btn mp-btn--ghost">حذف فیلترها</a>
+                @else
+                    <h5>هنوز سفارشی ثبت نشده</h5>
+                    <p>سفارش‌هایی که سفارش‌گیرنده یا صندوق ثبت می‌کنند اینجا می‌آیند.</p>
+                    <button type="button" class="mp-btn mp-btn--primary" data-bs-toggle="modal" data-bs-target="#add_order"><i class="ri-add-line"></i> ثبت اولین سفارش</button>
+                @endif
+            </div>
+        @endif
     </div>
+</div>
     <!-- Modal -->
     <div class="modal fade" id="view_order_modal" tabindex="-1" aria-labelledby="view_order_modal_label"
         aria-hidden="true">
@@ -325,4 +340,5 @@
     <script src="{{ asset('/assets/js/get-menu-items.js') }}"></script>
 @endsection
 @section('css')
+    <link rel="stylesheet" href="{{ asset('assets/css/manager-pages.css') }}?v=2">
 @endsection
